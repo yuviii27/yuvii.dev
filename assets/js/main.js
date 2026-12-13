@@ -36,7 +36,7 @@ window.setTimeout(finishLoading, 6000);
 
 /* ------------------------------ scene module ----------------------------- */
 
-import("./scene.js?v=11").catch((err) => {
+import("./scene.js?v=12").catch((err) => {
   console.warn("3D scene failed to start:", err);
   finishLoading();
 });

@@ -122,7 +122,7 @@ if (renderer) {
   const scene = new THREE.Scene();
   // Only the pine forest uses scene fog; every other material ships its own
   // atmospheric term, so this density is tuned for trees alone.
-  scene.fog = new THREE.FogExp2(new THREE.Color(PAL.gold.fog), 0.0045);
+  scene.fog = new THREE.FogExp2(new THREE.Color(PAL.gold.fog), 0.0018);
 
   const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 3000);
   camera.position.set(0, 2.2, 16);
@@ -437,8 +437,8 @@ if (renderer) {
     dummy.scale.set(t.s * 0.86, t.s, t.s * 0.86);
     dummy.updateMatrix();
     trees.setMatrixAt(i, dummy.matrix);
-    const g = 0.062 + t.shade * 0.085;
-    tint.setRGB(g * 0.60, g * 1.30, g * 0.84);
+    const g = 0.058 + t.shade * 0.082;
+    tint.setRGB(g * 0.52, g * 1.42, g * 0.78);
     trees.setColorAt(i, tint);
   });
   trees.instanceMatrix.needsUpdate = true;

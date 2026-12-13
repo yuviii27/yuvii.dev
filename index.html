@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" data-mode="gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yuviii — Full-stack developer &amp; UI/UX designer · yuvii.dev</title>
+  <meta name="description" content="Yuviii is a self-taught full-stack developer and UI/UX designer building purposeful web experiences — from a live railway ticket booking portal to bioinformatics interfaces." />
+  <meta name="theme-color" content="#0f1f17" />
+  <link rel="canonical" href="https://yuvii.dev/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yuviii — Building purposeful web experiences" />
+  <meta property="og:description" content="Full-stack developer &amp; UI/UX designer. Live transit platforms, educator portfolios, and bioinformatics interfaces." />
+  <meta property="og:url" content="https://yuvii.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231B3022'/%3E%3Cpath d='M22 9c0 8-4.2 12-10.5 12C11 14.6 14.6 10.2 22 9Z' fill='%23D4A373'/%3E%3Cpath d='M10 24c1.6-5 5-8.6 10-11' stroke='%237A9A8B' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css?v=11" />
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <div class="scene" id="scene" aria-hidden="true">
+    <canvas id="world"></canvas>
+    <div class="scene__fallback"></div>
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <span class="loader__mark">yuvii<span>.dev</span></span>
+      <span class="loader__track"><i id="loader-bar"></i></span>
+      <span class="loader__hint">finding a quiet place by the lake…</span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="brand" href="#top" aria-label="Yuviii — home">
+        <svg class="brand__leaf" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.5 4.5c0 8.2-4.4 12.4-11 12.4-.6-6.7 3.3-11.3 11-12.4Z" fill="currentColor" opacity=".9"/>
+          <path d="M4.5 20c1.8-5.6 5.6-9.6 11-12.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="brand__text">yuvii<span>.dev</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="mode" id="mode" type="button" aria-pressed="false" aria-label="Switch to daylight">
+          <span class="mode__icons" aria-hidden="true">
+            <svg class="mode__icon mode__icon--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><g stroke-width="1.5" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></g></svg>
+            <svg class="mode__icon mode__icon--moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2Z"/></svg>
+          </span>
+          <span class="mode__label" id="mode-label">Golden hour</span>
+        </button>
+
+        <a class="nav__cta" href="mailto:yuvii@yuvii.dev">
+          <span>Say hello</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero">
+      <div class="wrap hero__wrap">
+        <p class="eyebrow eyebrow--light reveal">Full-stack developer · UI/UX designer · NEET aspirant</p>
+
+        <h1 class="hero__title">
+          <span class="hero__line reveal">Building <em>purposeful</em></span>
+          <span class="hero__line reveal">web experiences—</span>
+          <span class="hero__line reveal">from live transit platforms</span>
+          <span class="hero__line reveal">to bioinformatics.</span>
+        </h1>
+
+        <p class="hero__sub reveal">
+          I'm Yuviii. I design and build calm, human-centred digital tools — a live railway
+          reservation portal, a physics educator's platform, and interfaces for the science I'm studying.
+        </p>
+
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#work">
+            Explore the work
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <button class="btn btn--ghost copy-btn" type="button" data-copy="yuvii@yuvii.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            yuvii@yuvii.dev
+          </button>
+        </div>
+
+        <div class="hero__meta reveal">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Currently: NEET preparation &amp; bioinformatics</span>
+          <span class="hero__meta-sep" aria-hidden="true"></span>
+          <span>Open to select projects</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- ───────────────────────── ABOUT ───────────────────────── -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">01 — About</p>
+          <h2 class="section__title">A developer shaped by curiosity —<br class="br-desk" /> and a little bit of biology.</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__body glass reveal">
+            <p class="lead">
+              I'm Yuviii, a self-taught full-stack developer and UI/UX designer. My work sits where
+              engineering meets empathy: I care less about shipping features and more about whether a
+              tool actually makes someone's day easier.
+            </p>
+            <p>
+              Right now I'm preparing for NEET while going deep into bioinformatics — applying
+              programming, data handling, and interface design to understand biological systems and
+              the technology shaping modern healthcare.
+            </p>
+            <p>
+              Between study sessions I build for real communities: ticketing systems people actually
+              use, portfolios that help teachers reach their students, and quiet digital utilities that
+              make local work a little lighter.
+            </p>
+
+            <ul class="about__pillars">
+              <li>
+                <span class="about__pillar-num">01</span>
+                <div>
+                  <h3>Design that disappears</h3>
+                  <p>Clear hierarchy, soft edges, and interfaces that get out of the way.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about__pillar-num">02</span>
+                <div>
+                  <h3>Engineering that holds up</h3>
+                  <p>Real workflows, real edge cases — built to survive public use.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about__pillar-num">03</span>
+                <div>
+                  <h3>Science at the centre</h3>
+                  <p>Medicine taught me to care for people. Code lets me build for them.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="about__aside glass reveal">
+            <div class="about__monogram" aria-hidden="true">Y</div>
+            <dl class="facts">
+              <div>
+                <dt>Focus</dt>
+                <dd>Full-stack engineering &amp; UI/UX</dd>
+              </div>
+              <div>
+                <dt>Studying</dt>
+                <dd>NEET · Bioinformatics</dd>
+              </div>
+              <div>
+                <dt>Toolkit</dt>
+                <dd>React · Node · Python · Three.js</dd>
+              </div>
+              <div>
+                <dt>Home</dt>
+                <dd>yuvii.dev</dd>
+              </div>
+            </dl>
+            <p class="about__quote">“Build the quiet tool that quietly helps someone.”</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── WORK ───────────────────────── -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">02 — Selected work</p>
+          <h2 class="section__title">Things built for real people,<br class="br-desk" /> not for portfolios.</h2>
+        </header>
+
+        <article class="feature glass reveal">
+          <div class="feature__head">
+            <div class="feature__meta">
+              <span class="tag">Featured case study</span>
+              <span class="tag tag--live"><span class="dot-live" aria-hidden="true"></span> Live</span>
+            </div>
+            <h3 class="feature__title">NORS Official Ticket Booking Portal</h3>
+            <p class="feature__sub">
+              A full-stack virtual railway reservation system for a live simulation community —
+              designed, engineered, and shipped end to end.
+            </p>
+          </div>
+
+          <div class="feature__cols">
+            <div class="feature__col">
+              <span class="feature__num">01</span>
+              <h4>The challenge</h4>
+              <p>
+                Online simulation communities lacked a realistic, structured railway reservation
+                workflow — bookings were slow, manual, and easy to lose track of.
+              </p>
+            </div>
+            <div class="feature__col">
+              <span class="feature__num">02</span>
+              <h4>The solution</h4>
+              <p>
+                A full-stack portal with an interactive 72-berth coach seat map, dynamic PNR generation,
+                flexible intermediate boarding logic, QR-verified PDF Electronic Reservation Slips, and
+                automated Discord &amp; Roblox account syncing.
+              </p>
+            </div>
+            <div class="feature__col">
+              <span class="feature__num">03</span>
+              <h4>The impact</h4>
+              <p>
+                A fast, intuitive booking flow that was adopted smoothly by the live community during
+                public trial runs.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature__foot">
+            <a class="btn btn--primary" href="https://book.norsofficial.com" target="_blank" rel="noopener noreferrer">
+              Visit book.norsofficial.com
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="chips" aria-label="Technologies and features">
+              <li>Seat map engine</li>
+              <li>PNR generation</li>
+              <li>QR-verified ERS</li>
+              <li>Discord &amp; Roblox sync</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="projects">
+          <article class="project glass reveal">
+            <div class="project__top">
+              <span class="tag">Education · Web</span>
+              <span class="project__index">02</span>
+            </div>
+            <h3 class="project__title">Physics Educator &amp; YouTube Portfolio</h3>
+            <p class="project__desc">
+              A dedicated, student-friendly home for a Physics teacher and YouTube creator — structured
+              video lectures, topic-wise study resources, and batch information in a clean,
+              distraction-free interface built for students who just want to learn.
+            </p>
+            <ul class="project__list">
+              <li>Structured video lecture library</li>
+              <li>Topic-wise study resources</li>
+              <li>Batch &amp; schedule information</li>
+            </ul>
+          </article>
+
+          <article class="project glass reveal">
+            <div class="project__top">
+              <span class="tag">Public service · Utilities</span>
+              <span class="project__index">03</span>
+            </div>
+            <h3 class="project__title">Local Police Digital Work</h3>
+            <p class="project__desc">
+              Practical web and digital utility solutions supporting local police workflows — focused on
+              clear information layout, reliability, and straightforward usability for real-world
+              administrative and public-facing needs.
+            </p>
+            <ul class="project__list">
+              <li>Clear, legible information layout</li>
+              <li>Reliable day-to-day utilities</li>
+              <li>Built for real administrative use</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── FOCUS ───────────────────────── -->
+    <section class="section" id="focus">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">03 — Current focus</p>
+          <h2 class="section__title">Bioinformatics &amp; NEET</h2>
+          <p class="section__lede">
+            Two disciplines, one question: how do we understand living systems well enough to help people?
+          </p>
+        </header>
+
+        <div class="focus">
+          <div class="focus__card glass reveal">
+            <p class="lead">
+              I'm currently preparing for NEET — India's medical entrance examination — while exploring
+              bioinformatics: using code, data, and interfaces to make sense of biological information.
+            </p>
+            <p>
+              Where most people see a syllabus, I see a system: sequences, structures, datasets, and the
+              software that holds them together. Web development became the bridge — a way to turn dense
+              scientific information into something a person can actually read, explore, and trust.
+            </p>
+
+            <h3 class="focus__sub">What I'm exploring</h3>
+            <ul class="focus__list">
+              <li><span>Genomic data handling with Python</span></li>
+              <li><span>Biological sequence analysis</span></li>
+              <li><span>Data visualisation for health &amp; science</span></li>
+              <li><span>Web interfaces for scientific tools</span></li>
+            </ul>
+          </div>
+
+          <aside class="focus__aside glass reveal">
+            <svg class="helix" viewBox="0 0 160 260" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path class="helix__strand" d="M50 8C50 60 110 60 110 110S50 160 50 210s60 42 60 42" />
+                <path class="helix__strand helix__strand--alt" d="M110 8c0 52-60 52-60 102s60 50 60 100-60 42-60 42" />
+                <g class="helix__rungs" opacity=".7">
+                  <path d="M58 26h44" /><path d="M72 46h32" /><path d="M96 66h20" />
+                  <path d="M74 86h32" /><path d="M58 106h44" /><path d="M58 132h44" />
+                  <path d="M74 152h32" /><path d="M96 172h20" /><path d="M72 192h32" />
+                  <path d="M58 212h44" /><path d="M58 238h44" />
+                </g>
+              </g>
+            </svg>
+
+            <p class="focus__quote">
+              Medicine taught me to care for people.<br />
+              Software taught me to build for them.<br />
+              <span>I'm working toward a career where both are the same job.</span>
+            </p>
+            <p class="focus__badge">NEET aspirant · Bioinformatics in progress</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── CONTACT ───────────────────────── -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">04 — Contact</p>
+          <h2 class="section__title">Let's build something<br class="br-desk" /> calm and useful.</h2>
+          <p class="section__lede">
+            A project, a collaboration, or just a question about bioinformatics and code — I read everything.
+          </p>
+        </header>
+
+        <div class="contact">
+          <div class="contact__card glass reveal">
+            <p class="contact__label">Email</p>
+            <a class="contact__mail" href="mailto:yuvii@yuvii.dev">yuvii@yuvii.dev</a>
+
+            <div class="contact__actions">
+              <button class="btn btn--amber copy-btn" type="button" data-copy="yuvii@yuvii.dev">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Copy email
+              </button>
+              <a class="btn btn--ghost" href="mailto:yuvii@yuvii.dev?subject=Hello%20Yuviii">
+                Open mail app
+              </a>
+            </div>
+
+            <p class="contact__note">
+              Usually replies within a day or two, between study blocks.
+            </p>
+
+            <div class="contact__links">
+              <a href="https://yuvii.dev" target="_blank" rel="noopener noreferrer">yuvii.dev</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://book.norsofficial.com" target="_blank" rel="noopener noreferrer">NORS portal</a>
+            </div>
+          </div>
+
+          <form class="form glass reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+              <span class="field__error" data-error-for="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              <span class="field__error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="What are you working on?" required></textarea>
+              <span class="field__error" data-error-for="message"></span>
+            </div>
+
+            <button class="btn btn--primary form__submit" type="submit">
+              Send message
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form__hint">Opens your mail app with the message pre-filled — nothing is stored here.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2026 Yuviii <span aria-hidden="true">·</span> <a href="https://yuvii.dev">yuvii.dev</a></p>
+      <p class="footer__note">Built with Three.js, in a quiet room.</p>
+      <a class="footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="toast__msg" id="toast-msg"></span>
+  </div>
+
+  <noscript>
+    <div class="noscript">This site looks best with JavaScript enabled — the content below is fully readable either way.</div>
+  </noscript>
+
+  <script type="module" src="assets/js/main.js?v=11"></script>
+</body>
+</html>
